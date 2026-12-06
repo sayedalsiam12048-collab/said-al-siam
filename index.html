@@ -1,929 +1,162 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Said Al Siam — Fashion Model | Dhaka</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#0A0A0C',
-            charcoal: '#121216',
-            surface: '#18181E',
-            gold: {
-              DEFAULT: '#C8A97E',
-              light: '#DFC59E',
-              dark: '#9E7E53',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <title>Said Al Siam — Fashion Model Portfolio</title>
   <style>
-    /* Custom Scrollbar & Editorial Refinements */
-    ::-webkit-scrollbar {
-      width: 6px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d0e11;
+      color: #f4f1ea;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
     }
-    ::-webkit-scrollbar-track {
-      background: #0A0A0C;
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 16px; padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 28px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #2A2A35;
-      border-radius: 9999px;
+    .brand { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+    .nav a {
+      color: #f4f1ea; text-decoration: none; margin-left: 16px;
+      font-size: 14px; opacity: 0.85;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C8A97E;
+    .nav a:hover { opacity: 1; color: #e2c285; }
+    .hero { margin-bottom: 32px; }
+    .hero h1 { font-size: 40px; margin-bottom: 10px; }
+    .hero h1 span { color: #e2c285; font-style: italic; }
+    .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+    .stat-box {
+      background: #16181d; border: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 18px; border-radius: 10px; min-width: 140px;
     }
-
-    .glass-nav {
-      background: rgba(10, 10, 12, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    .stat-label { font-size: 11px; letter-spacing: 1px; color: #aaa; text-transform: uppercase; }
+    .stat-val { font-size: 18px; font-weight: 700; color: #e2c285; margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 999px;
+      text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer;
     }
-
-    .photo-card img {
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    .btn-gold { background: #e2c285; color: #111; }
+    .btn-dark { background: #1c1f26; color: #f4f1ea; border: 1px solid rgba(255,255,255,0.18); }
+    .section-title { font-size: 24px; margin-bottom: 16px; color: #e2c285; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px; margin-bottom: 40px;
     }
-    .photo-card:hover img {
-      transform: scale(1.04);
+    .card {
+      background: #16181d; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; overflow: hidden;
     }
-
-    /* Fade-in animation on scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    .card img {
+      width: 100%; height: 320px; object-fit: cover; object-position: top;
+      display: block; background: #22252d;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .card-body { padding: 12px 14px; }
+    .card-title { font-size: 15px; font-weight: 600; }
+    .card-sub { font-size: 12px; color: #b8b4ac; margin-top: 2px; }
+    .box {
+      background: #16181d; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 20px; margin-bottom: 24px;
     }
-
-    /* Print Comp Card Styles */
+    .comp-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px; margin-top: 14px;
+    }
+    .comp-grid img {
+      width: 100%; height: 210px; object-fit: cover; object-position: top;
+      border-radius: 8px; display: block;
+    }
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #111827 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      #comp-card-modal {
-        position: static !important;
-        inset: auto !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-        display: block !important;
-      }
-      #comp-card-sheet {
-        box-shadow: none !important;
-        border: none !important;
-        max-width: 100% !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .box, .card { border-color: #ccc; background: #fff; color: #000; }
     }
   </style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
-
-  <!-- Navigation Bar -->
-  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center font-serif text-gold text-lg font-semibold group-hover:bg-gold group-hover:text-obsidian transition-colors">S</span>
-        <div>
-          <span class="font-serif text-xl sm:text-2xl tracking-[0.18em] uppercase font-semibold text-white block leading-none">Said Al Siam</span>
-          <span class="text-[10px] tracking-[0.28em] uppercase text-gold block mt-1">Fashion Model</span>
-        </div>
-      </a>
-
-      <!-- Desktop Menu -->
-      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-zinc-300">
-        <a href="#about" class="hover:text-gold transition-colors">Profile &amp; Stats</a>
-        <a href="#portfolio" class="hover:text-gold transition-colors">Portfolio</a>
-        <a href="#booking" class="hover:text-gold transition-colors">Book Now</a>
-        <button onclick="openCompCard()" class="px-4 py-2 rounded-full border border-gold/50 text-gold hover:bg-gold hover:text-obsidian transition-all font-medium cursor-pointer">
-          Comp Card
-        </button>
+<body>
+  <div class="container">
+    <header class="no-print">
+      <div class="brand">SAID AL SIAM</div>
+      <nav class="nav">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#compcard">Comp Card</a>
+        <a href="#booking">Book Now</a>
       </nav>
+    </header>
 
-      <!-- Mobile Menu Button -->
-      <div class="flex items-center gap-2 md:hidden">
-        <button onclick="openCompCard()" class="px-3 py-1.5 rounded-full border border-gold/50 text-gold text-[11px] uppercase tracking-wider">
-          Comp Card
-        </button>
-        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-lg text-zinc-200 hover:bg-white/5">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+    <section class="hero">
+      <h1>Said Al <span>Siam</span></h1>
+      <p>Fashion model based in Dhaka, Bangladesh — Editorial, Streetwear, Commercial & Traditional.</p>
+      <div class="stats">
+        <div class="stat-box"><div class="stat-label">Height</div><div class="stat-val">5'7" (170 cm)</div></div>
+        <div class="stat-box"><div class="stat-label">Weight</div><div class="stat-val">72–74 kg</div></div>
+        <div class="stat-box"><div class="stat-label">Location</div><div class="stat-val">Dhaka, BD</div></div>
       </div>
-    </div>
+      <div class="actions no-print">
+        <a class="btn btn-gold" href="https://wa.me/8801746912048?text=Hello%20Said%20Al%20Siam%2C%20I%20would%20like%20to%20book%20a%20shoot." target="_blank">Book via WhatsApp</a>
+        <a class="btn btn-dark" href="https://instagram.com/visible_dracula" target="_blank">Instagram @visible_dracula</a>
+        <button class="btn btn-dark" onclick="window.print()">Print / Save Comp Card</button>
+      </div>
+    </section>
 
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 py-4 space-y-3 text-xs uppercase tracking-[0.2em]">
-      <a href="#about" class="block py-2 text-zinc-300 hover:text-gold">Profile &amp; Stats</a>
-      <a href="#portfolio" class="block py-2 text-zinc-300 hover:text-gold">Portfolio Gallery</a>
-      <a href="#booking" class="block py-2 text-zinc-300 hover:text-gold">Direct Booking</a>
-    </div>
-  </header>
-
-  <!-- Main Content Wrapper -->
-  <main id="top" class="pt-20 no-print">
-
-    <!-- Hero Editorial Section -->
-    <section class="relative min-h-[88vh] flex items-center border-b border-white/10 overflow-hidden">
-      <!-- Subtle Ambient Glow -->
-      <div class="absolute -top-32 -left-32 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amber-900/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-7 space-y-6 reveal visible">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] uppercase tracking-[0.25em] text-gold">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
-            Available for Bookings &bull; Dhaka, BD
-          </div>
-
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-semibold tracking-tight leading-[0.98] text-white">
-            Said Al <span class="italic font-normal text-gold">Siam</span>
-          </h1>
-
-          <p class="text-zinc-300 text-base sm:text-lg max-w-xl leading-relaxed font-light">
-            Editorial, commercial, streetwear, and traditional fashion model based in <span class="text-white font-medium">Dhaka, Bangladesh</span>. Bringing versatile expression, strong presence, and modern visual storytelling to every frame.
-          </p>
-
-          <!-- Key Quick Metrics Bar -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-lg pt-2">
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-charcoal border border-white/10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">Height</p>
-              <p class="font-serif text-xl sm:text-2xl text-white font-semibold mt-1">5&prime;7&Prime; <span class="text-xs font-sans text-zinc-400 font-normal">(170 cm)</span></p>
-            </div>
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-charcoal border border-white/10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">Weight</p>
-              <p class="font-serif text-xl sm:text-2xl text-white font-semibold mt-1">72–74 <span class="text-xs font-sans text-zinc-400 font-normal">kg</span></p>
-            </div>
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-charcoal border border-white/10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">Category</p>
-              <p class="font-serif text-xl sm:text-2xl text-gold font-semibold mt-1">Fashion</p>
-            </div>
-          </div>
-
-          <!-- Hero Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-3">
-            <a href="#portfolio" class="px-7 py-3.5 rounded-full bg-gold text-obsidian font-semibold text-xs uppercase tracking-[0.2em] hover:bg-gold-light transition-all shadow-lg shadow-gold/10">
-              Explore Lookbook
-            </a>
-            <a href="#booking" class="px-7 py-3.5 rounded-full bg-white/5 border border-white/15 text-white font-medium text-xs uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-all">
-              Book for Shoot
-            </a>
-            <button onclick="openCompCard()" class="px-6 py-3.5 rounded-full text-zinc-300 hover:text-gold text-xs uppercase tracking-[0.2em] inline-flex items-center gap-2 transition-colors cursor-pointer">
-              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Comp Card
-            </button>
-          </div>
+    <section id="portfolio">
+      <h2 class="section-title">Portfolio Lookbook (01–08)</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="./photo-1.jpg" alt="Said Al Siam Photo 1" />
+          <div class="card-body"><div class="card-title">01 • Look 01</div><div class="card-sub">Editorial & Outdoor</div></div>
         </div>
-
-        <!-- Right Featured Portrait Frame -->
-        <div class="lg:col-span-5 reveal visible">
-          <div class="relative mx-auto max-w-md">
-            <div class="absolute -inset-3 rounded-3xl border border-gold/30 translate-x-2 translate-y-2 pointer-events-none"></div>
-            <div class="relative rounded-3xl overflow-hidden bg-charcoal border border-white/15 shadow-2xl">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNdmhuSkmyeCnzMhsMSN12Qi4Mnxr2z9CkZOQXpoiqWJirAYL0PanJPKl_p52EVbbN7GIpM7jKCzAQkMWD643TLwNvdEaComH9CSlAkVN7OR9fr8JsJJ2QqQwPX2SulQJb47XoBME13BeP_vEsJjUNrolGEv57ZKspYm_oBHhWqvsCrH6QMddXuIvm7SmGf-d94ByBRJ7T5yXlamJrjlfYAv6hLcxATi8Lu-Sc-v4HpWrptMdcMyYAKi07rUAnfv8G2cNNAm7hdAKrBZ5eHav07MSsQm0Shk3gE=s0"
-                alt="Said Al Siam — Featured Editorial Portrait"
-                class="w-full h-auto object-contain block"
-              />
-              <div class="p-4 sm:p-5 bg-gradient-to-t from-obsidian via-obsidian/95 to-charcoal border-t border-white/10 flex items-center justify-between">
-                <div>
-                  <p class="text-[10px] uppercase tracking-[0.24em] text-gold">Lead Look &bull; 2026</p>
-                  <p class="font-serif text-lg text-white">Said Al Siam</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <a href="https://www.instagram.com/visible_dracula/" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                  </a>
-                  <a href="https://www.facebook.com/saidalsiam.khondoker" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="card">
+          <img src="./photo-2.jpg" alt="Said Al Siam Photo 2" />
+          <div class="card-body"><div class="card-title">02 • Look 02</div><div class="card-sub">Smart Casual</div></div>
+        </div>
+        <div class="card">
+          <img src="./photo-3.jpg" alt="Said Al Siam Photo 3" />
+          <div class="card-body"><div class="card-title">03 • Look 03</div><div class="card-sub">Resort & Casual</div></div>
+        </div>
+        <div class="card">
+          <img src="./photo-4.jpg" alt="Said Al Siam Photo 4" />
+          <div class="card-body"><div class="card-title">04 • Look 04</div><div class="card-sub">Ethnic & Traditional</div></div>
+        </div>
+        <div class="card">
+          <img src="./photo-5.jpg" alt="Said Al Siam Photo 5" />
+          <div class="card-body"><div class="card-title">05 • Look 05</div><div class="card-sub">Traditional Portrait</div></div>
+        </div>
+        <div class="card">
+          <img src="./photo-6.jpg" alt="Said Al Siam Photo 6" />
+          <div class="card-body"><div class="card-title">06 • Look 06</div><div class="card-sub">Outdoor Look</div></div>
+        </div>
+        <div class="card">
+          <img src="./photo-7.jpg" alt="Said Al Siam Photo 7" />
+          <div class="card-body"><div class="card-title">07 • Look 07</div><div class="card-sub">Streetwear Pose</div></div>
+        </div>
+        <div class="card">
+          <img src="./photo-8.jpg" alt="Said Al Siam Photo 8" />
+          <div class="card-body"><div class="card-title">08 • Look 08</div><div class="card-sub">Full-Frame Horizon</div></div>
         </div>
       </div>
     </section>
 
-    <!-- Model Stats & Profile Section -->
-    <section id="about" class="py-20 sm:py-24 border-b border-white/10 bg-charcoal/50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
-          <div class="lg:col-span-5 space-y-4">
-            <p class="text-xs uppercase tracking-[0.28em] text-gold">Model Dossier</p>
-            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white leading-tight">
-              Specifications &amp; <span class="italic font-normal text-gold">Profile</span>
-            </h2>
-            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-              Experienced across lookbook shoots, smart-casual campaigns, festive ethnic wear, and outdoor lifestyle editorials. Open to collaborations with fashion labels, commercial brands, and creative directors across Bangladesh.
-            </p>
-            <div class="pt-2 flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300">Editorial</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300">Streetwear</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300">Ethnic &amp; Festive</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300">Commercial Print</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <div class="p-5 rounded-2xl bg-surface border border-white/10 hover:border-gold/40 transition-colors">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block">Full Name</span>
-              <span class="font-serif text-xl text-white font-semibold mt-1.5 block">Said Al Siam</span>
-            </div>
-            <div class="p-5 rounded-2xl bg-surface border border-white/10 hover:border-gold/40 transition-colors">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block">Height</span>
-              <span class="font-serif text-xl text-white font-semibold mt-1.5 block">5&prime;7&Prime; / 170 cm</span>
-            </div>
-            <div class="p-5 rounded-2xl bg-surface border border-white/10 hover:border-gold/40 transition-colors">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block">Weight</span>
-              <span class="font-serif text-xl text-white font-semibold mt-1.5 block">72–74 kg</span>
-            </div>
-            <div class="p-5 rounded-2xl bg-surface border border-white/10 hover:border-gold/40 transition-colors">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block">Base Location</span>
-              <span class="font-serif text-xl text-white font-semibold mt-1.5 block">Dhaka, Bangladesh</span>
-            </div>
-            <div class="p-5 rounded-2xl bg-surface border border-white/10 hover:border-gold/40 transition-colors">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block">Primary Niche</span>
-              <span class="font-serif text-xl text-gold font-semibold mt-1.5 block">Fashion Model</span>
-            </div>
-            <div class="p-5 rounded-2xl bg-surface border border-white/10 hover:border-gold/40 transition-colors">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block">Hair / Eyes</span>
-              <span class="font-serif text-xl text-white font-semibold mt-1.5 block">Black / Dark Brown</span>
-            </div>
-          </div>
-        </div>
+    <section id="compcard" class="box">
+      <h2 class="section-title">Comp Card — Said Al Siam</h2>
+      <p><strong>Height:</strong> 5'7" &nbsp;|&nbsp; <strong>Weight:</strong> 72–74 kg &nbsp;|&nbsp; <strong>City:</strong> Dhaka, Bangladesh &nbsp;|&nbsp; <strong>WhatsApp:</strong> 01746912048 &nbsp;|&nbsp; <strong>IG:</strong> @visible_dracula</p>
+      <div class="comp-grid">
+        <img src="./photo-1.jpg" alt="Comp 1" />
+        <img src="./photo-2.jpg" alt="Comp 2" />
+        <img src="./photo-4.jpg" alt="Comp 4" />
+        <img src="./photo-7.jpg" alt="Comp 7" />
       </div>
     </section>
 
-    <!-- Portfolio Lookbook Gallery -->
-    <section id="portfolio" class="py-20 sm:py-28 border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header + Filter Pills -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
-          <div>
-            <p class="text-xs uppercase tracking-[0.28em] text-gold">Selected Works (08 Looks)</p>
-            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-2">
-              Portfolio <span class="italic font-normal text-gold">Lookbook</span>
-            </h2>
-          </div>
-
-          <!-- Interactive Category Filter -->
-          <div id="filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Portfolio Categories">
-            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-gold text-obsidian font-semibold transition-all cursor-pointer">
-              All (8)
-            </button>
-            <button data-filter="editorial" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-white/5 text-zinc-300 border border-white/10 hover:border-gold/50 transition-all cursor-pointer">
-              Editorial &amp; Outdoor (4)
-            </button>
-            <button data-filter="streetwear" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-white/5 text-zinc-300 border border-white/10 hover:border-gold/50 transition-all cursor-pointer">
-              Streetwear &amp; Casual (2)
-            </button>
-            <button data-filter="traditional" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-white/5 text-zinc-300 border border-white/10 hover:border-gold/50 transition-all cursor-pointer">
-              Traditional (2)
-            </button>
-          </div>
-        </div>
-
-        <!-- 8-Image Responsive Masonry/Grid Gallery (Faces Never Cropped) -->
-        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Item 1 -->
-          <article data-category="editorial" data-index="0" onclick="openLightbox(0)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNfQVzSdYlQR_92RJ01ygA9IUo00vFBaeHyK-RkgobSywuoTNN6HvII8yUtNqqTKyDOffG3M3oJa0eiFdRVqIRI_GIMRc0hFtQTU_zVxQqSgWRX9rWqN2tpUO97RbPeosD5_b0UlaeMS03iyTOhYa3EzVgx_z79yLcWcOEdFbl-68L5cPgVxaEJAMks7e5yO5oKBru1J0LELrvTeJ36P1LqPON-aWPqNq3sQ_vLPo3ud9N-Vfv4KgOZcdXmllDoMZxWKHOQduvLA9nByVpGQmoFMyHq4Z6GDlbk=s0"
-                alt="Said Al Siam — Smart Casual Editorial"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">01 &bull; Editorial</span>
-                <h3 class="font-serif text-lg text-white">Smart Casual</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-
-          <!-- Item 2 -->
-          <article data-category="editorial" data-index="1" onclick="openLightbox(1)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNdmhuSkmyeCnzMhsMSN12Qi4Mnxr2z9CkZOQXpoiqWJirAYL0PanJPKl_p52EVbbN7GIpM7jKCzAQkMWD643TLwNvdEaComH9CSlAkVN7OR9fr8JsJJ2QqQwPX2SulQJb47XoBME13BeP_vEsJjUNrolGEv57ZKspYm_oBHhWqvsCrH6QMddXuIvm7SmGf-d94ByBRJ7T5yXlamJrjlfYAv6hLcxATi8Lu-Sc-v4HpWrptMdcMyYAKi07rUAnfv8G2cNNAm7hdAKrBZ5eHav07MSsQm0Shk3gE=s0"
-                alt="Said Al Siam — Natural Light Portrait"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">02 &bull; Editorial</span>
-                <h3 class="font-serif text-lg text-white">Close-Up Portrait</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-
-          <!-- Item 3 -->
-          <article data-category="streetwear" data-index="2" onclick="openLightbox(2)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNebwFqdo2HbgowlTuD5N3lsTnvV4fCJm94KigtFXIf2MPp2qSwEa9piuzXlrVKa63w9-3OBEmEKFGQMsGFBAokg1n6HcPFBQ9e4-7xSa1rSHR2qiSYhe6DQaFxarFauzPXM25abUIdjKiWzoCXfr-t8ofLcMBU2kn_CCXiZu-HUjhLBCr82rSUsrw-NGlfublALgUrHPh7FzVVvGfIo73WVj62u_gXHzW3xDIq52yRmhApzz7gdcOintLQfcza7q3xs-cXuxwhh0BCNW7qVV5eRmZJKrwjprg=s0"
-                alt="Said Al Siam — Resort Casual Look"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">03 &bull; Casual</span>
-                <h3 class="font-serif text-lg text-white">Resort Casual</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-
-          <!-- Item 4 -->
-          <article data-category="traditional" data-index="3" onclick="openLightbox(3)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNfNp-4at0G20yhnBVGD5pQAlb_S3n1flcHFACDFzph8SA0eSxw6b1ffcwSryi_lSdxPyvfRX8genSqHse_H2uwUOfcFP_eoEDfdYu3iXEdsuEatWxycZW69MvAkUiL-3GWapRXIo2ep0gIN68WHkgEdisBDCjxbnmABwBPQO3qqEwCIf5x5znH_GzkIxzLtIY_Er7QxNgJCYRRUBdshqq_rwhsGC_eazoboWkfibb_fYqpV3HKszDR6XmOxkRP3Jxgly_MLdoqmSA0zJjrkJYRc717b-e83g=s0"
-                alt="Said Al Siam — Ethnic Wear Editorial"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">04 &bull; Traditional</span>
-                <h3 class="font-serif text-lg text-white">Ethnic Editorial</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-
-          <!-- Item 5 -->
-          <article data-category="traditional" data-index="4" onclick="openLightbox(4)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNfKWM3zFfBB45w62UUbnFPsbOQemXC2upg0Gw9MaNo7Ih38YDVhR8sxWuMp-4-s6LySlbLLZ0E7NZsEVKzRthn6m0uUCtShkH1MAnCxtF_8GlF2seLq-yvK49ydkgKP326_Y5gDo8zwPaHwjFG-tDxSfi4m0-vGKXsv5v01OcLCr3pTNmxCfaZvSy8gQcR_RGGRgPeAyxPS51YLkf-lNrl2-BHJzf7zcB2YFgSMfMvtdTIiA0rbknqPRyoXlM_KB_Hh-jQ3Nwf4aKqJcAg6suDhAB4U0XHZW6E=s0"
-                alt="Said Al Siam — Traditional Daylight Portrait"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">05 &bull; Traditional</span>
-                <h3 class="font-serif text-lg text-white">Festive Panjabi</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-
-          <!-- Item 6 -->
-          <article data-category="editorial" data-index="5" onclick="openLightbox(5)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNePVxcwuEs_qbUwEO42infnyyxSjH-q2iEXfklBGCHPchBZlyYSxPIenk3_4bxI4QvqQS4C7m44iNL6-Y1ZuJ9yUmuFpI-qy9S-XjjF2e11RMSyufc8CgOUNe8vA3mFaFgvRpgEvCHFOIIPY_U6kkOD2Q_a0tT8oP7rheqT4Jw-VtsTAueN8NnL8w51uoIov7nWbGEnpLpUPpuWbyPuqjCV12UrFW8hbeuJ6x9LjkQd6ozTdsz-m7LVdvk1OByPYU7bGxFrkSM1G7kpRuOmFMT6JJDqmzyPDDM=s0"
-                alt="Said Al Siam — Coastal Outdoor Look"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">06 &bull; Outdoor</span>
-                <h3 class="font-serif text-lg text-white">Coastal Polo</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-
-          <!-- Item 7 -->
-          <article data-category="streetwear" data-index="6" onclick="openLightbox(6)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNczpa2V4r394Aw8eHb8cnEYrUD-ktv7X-mDFLdMY_H9Q_1KLd4rf2vLn4WLwwp0BpAJZzYinPNEzGpLqX--3_iz8_TAlrLvuvk5AnwICfAmoVCTsnh1LDVJn4u0fxEZvPFPrX0a44zQctADLtTsdPXpE_WWYeXyn2rnXck199b3O6Bm-RxbmSwcz2kdxRyDcQdw7ZauZYjwe3N3_vwcDngNrSlVtQ4mrbnlKdTG-AZnP2x857CYIznxgdn-dD6yIAFgRCfkWbVLsDN8yab-zcwFMZHd--7mUeo=s0"
-                alt="Said Al Siam — Streetwear Pose"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">07 &bull; Streetwear</span>
-                <h3 class="font-serif text-lg text-white">Urban Graphic</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-
-          <!-- Item 8 -->
-          <article data-category="editorial" data-index="7" onclick="openLightbox(7)" class="photo-card group relative rounded-2xl overflow-hidden bg-surface border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex flex-col justify-between reveal">
-            <div class="overflow-hidden bg-charcoal">
-              <img
-                src="https://lh3.googleusercontent.com/gg/AJWXcNdEkCyRL_lODqMy0dHMuAaSXwV9eoxpyBoh8L1j-4-fJUby_ZFfZ7mwIGw_lVIAScZx2uH6dmdtWfdD4nQD7lWXACRcdei12UTxDFrAr3GG5_ecvEJ9FRuBCR1G8T5Ru2eMjy_Shgmh9waZ8jUj7hBId0YABptv4G-qX-_1szrvr20Ys9Am0NU0VmKDFc-iTZo07uhzPzGsWfTYqb1yqpH3qRKD1-X0_W0kdE1eLvOKmIuUrOqfsteIryDmYJPh0y7B7UY84sB8Q3tB1TD-sJEJBEk3xQWBwZE=s0"
-                alt="Said Al Siam — Full Frame Outdoor"
-                class="w-full h-auto object-contain block"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 flex items-center justify-between border-t border-white/5">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold block">08 &bull; Outdoor</span>
-                <h3 class="font-serif text-lg text-white">Full-Frame Horizon</h3>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors text-xs">&#8599;</span>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section id="booking" class="box no-print">
+      <h2 class="section-title">Booking & Contact</h2>
+      <p>WhatsApp: <strong>01746912048</strong></p>
+      <p>Instagram: <strong>@visible_dracula</strong></p>
     </section>
-
-    <!-- Direct Contact & Booking Section -->
-    <section id="booking" class="py-20 sm:py-28 bg-charcoal/40">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <!-- Left Direct Contact Info -->
-          <div class="lg:col-span-5 space-y-6 reveal">
-            <p class="text-xs uppercase tracking-[0.28em] text-gold">Direct Representation</p>
-            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white leading-tight">
-              Book <span class="italic font-normal text-gold">Said Al Siam</span>
-            </h2>
-            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-              For fashion campaigns, clothing brand lookbooks, commercial shoots, or collaboration inquiries in Dhaka and nationwide, reach out directly via phone, WhatsApp, or social handles.
-            </p>
-
-            <!-- Direct Action Cards -->
-            <div class="space-y-3 pt-2">
-              <a href="tel:+8801746912048" class="flex items-center justify-between p-4 rounded-2xl bg-surface border border-white/10 hover:border-gold transition-colors group">
-                <div class="flex items-center gap-4">
-                  <span class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                  </span>
-                  <div>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block">Phone / Direct Call</span>
-                    <span class="text-white font-medium text-base">01746912048</span>
-                  </div>
-                </div>
-                <span class="text-xs uppercase tracking-wider text-gold group-hover:translate-x-1 transition-transform">Call &rarr;</span>
-              </a>
-
-              <a href="https://wa.me/8801746912048?text=Hello%20Said%20Al%20Siam%2C%20I%20saw%20your%20modeling%20portfolio%20and%20would%20like%20to%20discuss%20a%20shoot." target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-2xl bg-surface border border-white/10 hover:border-emerald-500/60 transition-colors group">
-                <div class="flex items-center gap-4">
-                  <span class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                  </span>
-                  <div>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block">WhatsApp Instant Chat</span>
-                    <span class="text-white font-medium text-base">+880 1746-912048</span>
-                  </div>
-                </div>
-                <span class="text-xs uppercase tracking-wider text-emerald-400 group-hover:translate-x-1 transition-transform">Chat &rarr;</span>
-              </a>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <a href="https://www.instagram.com/visible_dracula/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-surface border border-white/10 hover:border-gold transition-colors">
-                  <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block">Instagram</span>
-                  <span class="text-white text-sm font-medium mt-1 block truncate">@visible_dracula</span>
-                </a>
-                <a href="https://www.facebook.com/saidalsiam.khondoker" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-surface border border-white/10 hover:border-gold transition-colors">
-                  <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block">Facebook</span>
-                  <span class="text-white text-sm font-medium mt-1 block truncate">saidalsiam.khondoker</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Quick Booking Form -->
-          <div class="lg:col-span-7 reveal">
-            <form id="booking-form" class="p-6 sm:p-8 rounded-3xl bg-surface border border-white/10 space-y-5 shadow-2xl">
-              <div class="border-b border-white/10 pb-4">
-                <h3 class="font-serif text-2xl text-white">Quick Booking Inquiry</h3>
-                <p class="text-xs text-zinc-400 mt-1">Fill out the project details below to launch a pre-filled WhatsApp inquiry or copy the brief.</p>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="client-name" class="block text-[11px] uppercase tracking-[0.18em] text-zinc-400 mb-2">Your Name / Brand *</label>
-                  <input id="client-name" type="text" required placeholder="e.g., Studio Dhaka / Aarong" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold transition-colors" />
-                </div>
-                <div>
-                  <label for="shoot-type" class="block text-[11px] uppercase tracking-[0.18em] text-zinc-400 mb-2">Project Type *</label>
-                  <select id="shoot-type" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold transition-colors">
-                    <option value="Fashion Lookbook Shoot">Fashion Lookbook Shoot</option>
-                    <option value="Clothing Brand / E-Commerce">Clothing Brand / E-Commerce</option>
-                    <option value="Traditional / Festive Wear">Traditional / Festive Wear</option>
-                    <option value="Commercial / TVC / OVC">Commercial / TVC / OVC</option>
-                    <option value="Editorial / TFP Collaboration">Editorial / TFP Collaboration</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="shoot-date" class="block text-[11px] uppercase tracking-[0.18em] text-zinc-400 mb-2">Preferred Date</label>
-                  <input id="shoot-date" type="date" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold transition-colors" />
-                </div>
-                <div>
-                  <label for="shoot-location" class="block text-[11px] uppercase tracking-[0.18em] text-zinc-400 mb-2">Shoot Location</label>
-                  <input id="shoot-location" type="text" placeholder="e.g., Banani, Dhaka" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold transition-colors" />
-                </div>
-              </div>
-
-              <div>
-                <label for="shoot-notes" class="block text-[11px] uppercase tracking-[0.18em] text-zinc-400 mb-2">Project Brief / Details</label>
-                <textarea id="shoot-notes" rows="3" placeholder="Share outfit count, duration, or campaign concept..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold transition-colors"></textarea>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button type="submit" class="flex-1 min-w-[200px] px-6 py-3.5 rounded-full bg-gold text-obsidian font-semibold text-xs uppercase tracking-[0.2em] hover:bg-gold-light transition-all cursor-pointer">
-                  Send via WhatsApp
-                </button>
-                <button type="button" onclick="copyBookingDetails()" class="px-6 py-3.5 rounded-full bg-white/5 border border-white/15 text-zinc-200 hover:border-gold hover:text-gold text-xs uppercase tracking-[0.2em] transition-all cursor-pointer">
-                  Copy Inquiry Text
-                </button>
-              </div>
-
-              <!-- Status Notification Banner (Replaces alert()) -->
-              <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs text-center"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="py-10 bg-obsidian border-t border-white/10 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <p class="uppercase tracking-[0.2em]">&copy; 2026 Said Al Siam &bull; Fashion Modeling Portfolio</p>
-      <div class="flex items-center gap-6 uppercase tracking-[0.18em]">
-        <a href="https://www.instagram.com/visible_dracula/" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Instagram</a>
-        <a href="https://www.facebook.com/saidalsiam.khondoker" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Facebook</a>
-        <button onclick="openCompCard()" class="hover:text-gold transition-colors uppercase cursor-pointer">Comp Card</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Full-Screen Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8 no-print" role="dialog" aria-modal="true" aria-label="Image Lightbox">
-    <!-- Top Controls -->
-    <div class="absolute top-4 inset-x-4 sm:inset-x-8 flex items-center justify-between z-10">
-      <span id="lightbox-counter" class="text-xs uppercase tracking-[0.25em] text-gold font-medium">01 / 08</span>
-      <button onclick="closeLightbox()" aria-label="Close Lightbox" class="w-11 h-11 rounded-full bg-white/10 hover:bg-gold hover:text-obsidian text-white flex items-center justify-center transition-colors cursor-pointer">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <!-- Previous Button -->
-    <button onclick="navigateLightbox(-1)" aria-label="Previous Photo" class="absolute left-3 sm:left-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-gold hover:text-obsidian text-white flex items-center justify-center transition-colors cursor-pointer">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-    </button>
-
-    <!-- Image Container -->
-    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center justify-center">
-      <img id="lightbox-img" src="" alt="Full View" class="max-h-[75vh] w-auto max-w-full rounded-2xl border border-white/15 shadow-2xl object-contain" />
-      <div class="mt-4 text-center">
-        <p id="lightbox-cat" class="text-[11px] uppercase tracking-[0.24em] text-gold"></p>
-        <h4 id="lightbox-title" class="font-serif text-2xl text-white mt-0.5"></h4>
-      </div>
-    </div>
-
-    <!-- Next Button -->
-    <button onclick="navigateLightbox(1)" aria-label="Next Photo" class="absolute right-3 sm:right-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-gold hover:text-obsidian text-white flex items-center justify-center transition-colors cursor-pointer">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-    </button>
   </div>
-
-  <!-- Downloadable / Printable Comp Card Modal -->
-  <div id="comp-card-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md overflow-y-auto p-4 sm:p-8">
-    <div class="max-w-4xl mx-auto">
-      <!-- Action Bar (Hidden when printing) -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
-        <span class="text-xs uppercase tracking-[0.2em] text-gold">Agency Comp Card Preview</span>
-        <div class="flex items-center gap-2.5">
-          <button onclick="window.print()" class="px-5 py-2.5 rounded-full bg-gold text-obsidian font-semibold text-xs uppercase tracking-[0.18em] hover:bg-gold-light transition-colors cursor-pointer">
-            Print / Save as PDF
-          </button>
-          <button onclick="closeCompCard()" class="px-4 py-2.5 rounded-full bg-white/10 text-white hover:bg-white/20 text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer">
-            Close
-          </button>
-        </div>
-      </div>
-
-      <!-- Printable Comp Card Sheet -->
-      <div id="comp-card-sheet" class="bg-[#FAF9F6] text-zinc-900 rounded-2xl p-6 sm:p-10 shadow-2xl border border-zinc-200">
-        <!-- Header -->
-        <div class="border-b-2 border-zinc-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold uppercase tracking-[0.14em] text-zinc-900">Said Al Siam</h2>
-            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B5E34] mt-1">Fashion Model &bull; Comp Card</p>
-          </div>
-          <p class="text-xs uppercase tracking-[0.16em] text-zinc-600 font-medium">Dhaka, Bangladesh</p>
-        </div>
-
-        <!-- Stats Strip -->
-        <div class="grid grid-cols-4 border-b border-zinc-300 py-3 my-4 text-center bg-white rounded-lg border">
-          <div class="border-r border-zinc-200 px-2">
-            <span class="text-[10px] uppercase tracking-widest text-zinc-500 block">Height</span>
-            <span class="font-semibold text-sm sm:text-base text-zinc-900">5&prime;7&Prime; (170 cm)</span>
-          </div>
-          <div class="border-r border-zinc-200 px-2">
-            <span class="text-[10px] uppercase tracking-widest text-zinc-500 block">Weight</span>
-            <span class="font-semibold text-sm sm:text-base text-zinc-900">72–74 kg</span>
-          </div>
-          <div class="border-r border-zinc-200 px-2">
-            <span class="text-[10px] uppercase tracking-widest text-zinc-500 block">Category</span>
-            <span class="font-semibold text-sm sm:text-base text-zinc-900">Fashion</span>
-          </div>
-          <div class="px-2">
-            <span class="text-[10px] uppercase tracking-widest text-zinc-500 block">Base</span>
-            <span class="font-semibold text-sm sm:text-base text-zinc-900">Dhaka</span>
-          </div>
-        </div>
-
-        <!-- 8 Photos Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNfQVzSdYlQR_92RJ01ygA9IUo00vFBaeHyK-RkgobSywuoTNN6HvII8yUtNqqTKyDOffG3M3oJa0eiFdRVqIRI_GIMRc0hFtQTU_zVxQqSgWRX9rWqN2tpUO97RbPeosD5_b0UlaeMS03iyTOhYa3EzVgx_z79yLcWcOEdFbl-68L5cPgVxaEJAMks7e5yO5oKBru1J0LELrvTeJ36P1LqPON-aWPqNq3sQ_vLPo3ud9N-Vfv4KgOZcdXmllDoMZxWKHOQduvLA9nByVpGQmoFMyHq4Z6GDlbk=s0" alt="Look 1" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">01 / Smart Casual</p>
-          </div>
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNdmhuSkmyeCnzMhsMSN12Qi4Mnxr2z9CkZOQXpoiqWJirAYL0PanJPKl_p52EVbbN7GIpM7jKCzAQkMWD643TLwNvdEaComH9CSlAkVN7OR9fr8JsJJ2QqQwPX2SulQJb47XoBME13BeP_vEsJjUNrolGEv57ZKspYm_oBHhWqvsCrH6QMddXuIvm7SmGf-d94ByBRJ7T5yXlamJrjlfYAv6hLcxATi8Lu-Sc-v4HpWrptMdcMyYAKi07rUAnfv8G2cNNAm7hdAKrBZ5eHav07MSsQm0Shk3gE=s0" alt="Look 2" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">02 / Portrait</p>
-          </div>
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNebwFqdo2HbgowlTuD5N3lsTnvV4fCJm94KigtFXIf2MPp2qSwEa9piuzXlrVKa63w9-3OBEmEKFGQMsGFBAokg1n6HcPFBQ9e4-7xSa1rSHR2qiSYhe6DQaFxarFauzPXM25abUIdjKiWzoCXfr-t8ofLcMBU2kn_CCXiZu-HUjhLBCr82rSUsrw-NGlfublALgUrHPh7FzVVvGfIo73WVj62u_gXHzW3xDIq52yRmhApzz7gdcOintLQfcza7q3xs-cXuxwhh0BCNW7qVV5eRmZJKrwjprg=s0" alt="Look 3" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">03 / Resort Casual</p>
-          </div>
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNfNp-4at0G20yhnBVGD5pQAlb_S3n1flcHFACDFzph8SA0eSxw6b1ffcwSryi_lSdxPyvfRX8genSqHse_H2uwUOfcFP_eoEDfdYu3iXEdsuEatWxycZW69MvAkUiL-3GWapRXIo2ep0gIN68WHkgEdisBDCjxbnmABwBPQO3qqEwCIf5x5znH_GzkIxzLtIY_Er7QxNgJCYRRUBdshqq_rwhsGC_eazoboWkfibb_fYqpV3HKszDR6XmOxkRP3Jxgly_MLdoqmSA0zJjrkJYRc717b-e83g=s0" alt="Look 4" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">04 / Ethnic Editorial</p>
-          </div>
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNfKWM3zFfBB45w62UUbnFPsbOQemXC2upg0Gw9MaNo7Ih38YDVhR8sxWuMp-4-s6LySlbLLZ0E7NZsEVKzRthn6m0uUCtShkH1MAnCxtF_8GlF2seLq-yvK49ydkgKP326_Y5gDo8zwPaHwjFG-tDxSfi4m0-vGKXsv5v01OcLCr3pTNmxCfaZvSy8gQcR_RGGRgPeAyxPS51YLkf-lNrl2-BHJzf7zcB2YFgSMfMvtdTIiA0rbknqPRyoXlM_KB_Hh-jQ3Nwf4aKqJcAg6suDhAB4U0XHZW6E=s0" alt="Look 5" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">05 / Traditional</p>
-          </div>
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNePVxcwuEs_qbUwEO42infnyyxSjH-q2iEXfklBGCHPchBZlyYSxPIenk3_4bxI4QvqQS4C7m44iNL6-Y1ZuJ9yUmuFpI-qy9S-XjjF2e11RMSyufc8CgOUNe8vA3mFaFgvRpgEvCHFOIIPY_U6kkOD2Q_a0tT8oP7rheqT4Jw-VtsTAueN8NnL8w51uoIov7nWbGEnpLpUPpuWbyPuqjCV12UrFW8hbeuJ6x9LjkQd6ozTdsz-m7LVdvk1OByPYU7bGxFrkSM1G7kpRuOmFMT6JJDqmzyPDDM=s0" alt="Look 6" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">06 / Outdoor</p>
-          </div>
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNczpa2V4r394Aw8eHb8cnEYrUD-ktv7X-mDFLdMY_H9Q_1KLd4rf2vLn4WLwwp0BpAJZzYinPNEzGpLqX--3_iz8_TAlrLvuvk5AnwICfAmoVCTsnh1LDVJn4u0fxEZvPFPrX0a44zQctADLtTsdPXpE_WWYeXyn2rnXck199b3O6Bm-RxbmSwcz2kdxRyDcQdw7ZauZYjwe3N3_vwcDngNrSlVtQ4mrbnlKdTG-AZnP2x857CYIznxgdn-dD6yIAFgRCfkWbVLsDN8yab-zcwFMZHd--7mUeo=s0" alt="Look 7" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">07 / Streetwear</p>
-          </div>
-          <div class="bg-white p-1.5 border border-zinc-200 rounded">
-            <img src="https://lh3.googleusercontent.com/gg/AJWXcNdEkCyRL_lODqMy0dHMuAaSXwV9eoxpyBoh8L1j-4-fJUby_ZFfZ7mwIGw_lVIAScZx2uH6dmdtWfdD4nQD7lWXACRcdei12UTxDFrAr3GG5_ecvEJ9FRuBCR1G8T5Ru2eMjy_Shgmh9waZ8jUj7hBId0YABptv4G-qX-_1szrvr20Ys9Am0NU0VmKDFc-iTZo07uhzPzGsWfTYqb1yqpH3qRKD1-X0_W0kdE1eLvOKmIuUrOqfsteIryDmYJPh0y7B7UY84sB8Q3tB1TD-sJEJBEk3xQWBwZE=s0" alt="Look 8" class="w-full h-auto block" />
-            <p class="text-[9px] uppercase tracking-wider text-center text-zinc-600 mt-1">08 / Full Frame</p>
-          </div>
-        </div>
-
-        <!-- Footer Contact Strip -->
-        <div class="border-t-2 border-zinc-900 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-800">
-          <div><strong class="uppercase tracking-wider text-[#8B5E34]">Phone / WhatsApp:</strong> 01746912048</div>
-          <div><strong class="uppercase tracking-wider text-[#8B5E34]">Instagram:</strong> @visible_dracula</div>
-          <div><strong class="uppercase tracking-wider text-[#8B5E34]">Facebook:</strong> /saidalsiam.khondoker</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Interactive Scripts -->
-  <script>
-    // Portfolio Data Array for Lightbox
-    const portfolioPhotos = [
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNfQVzSdYlQR_92RJ01ygA9IUo00vFBaeHyK-RkgobSywuoTNN6HvII8yUtNqqTKyDOffG3M3oJa0eiFdRVqIRI_GIMRc0hFtQTU_zVxQqSgWRX9rWqN2tpUO97RbPeosD5_b0UlaeMS03iyTOhYa3EzVgx_z79yLcWcOEdFbl-68L5cPgVxaEJAMks7e5yO5oKBru1J0LELrvTeJ36P1LqPON-aWPqNq3sQ_vLPo3ud9N-Vfv4KgOZcdXmllDoMZxWKHOQduvLA9nByVpGQmoFMyHq4Z6GDlbk=s0",
-        category: "01 • Editorial",
-        title: "Smart Casual"
-      },
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNdmhuSkmyeCnzMhsMSN12Qi4Mnxr2z9CkZOQXpoiqWJirAYL0PanJPKl_p52EVbbN7GIpM7jKCzAQkMWD643TLwNvdEaComH9CSlAkVN7OR9fr8JsJJ2QqQwPX2SulQJb47XoBME13BeP_vEsJjUNrolGEv57ZKspYm_oBHhWqvsCrH6QMddXuIvm7SmGf-d94ByBRJ7T5yXlamJrjlfYAv6hLcxATi8Lu-Sc-v4HpWrptMdcMyYAKi07rUAnfv8G2cNNAm7hdAKrBZ5eHav07MSsQm0Shk3gE=s0",
-        category: "02 • Editorial",
-        title: "Close-Up Portrait"
-      },
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNebwFqdo2HbgowlTuD5N3lsTnvV4fCJm94KigtFXIf2MPp2qSwEa9piuzXlrVKa63w9-3OBEmEKFGQMsGFBAokg1n6HcPFBQ9e4-7xSa1rSHR2qiSYhe6DQaFxarFauzPXM25abUIdjKiWzoCXfr-t8ofLcMBU2kn_CCXiZu-HUjhLBCr82rSUsrw-NGlfublALgUrHPh7FzVVvGfIo73WVj62u_gXHzW3xDIq52yRmhApzz7gdcOintLQfcza7q3xs-cXuxwhh0BCNW7qVV5eRmZJKrwjprg=s0",
-        category: "03 • Streetwear & Casual",
-        title: "Resort Casual"
-      },
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNfNp-4at0G20yhnBVGD5pQAlb_S3n1flcHFACDFzph8SA0eSxw6b1ffcwSryi_lSdxPyvfRX8genSqHse_H2uwUOfcFP_eoEDfdYu3iXEdsuEatWxycZW69MvAkUiL-3GWapRXIo2ep0gIN68WHkgEdisBDCjxbnmABwBPQO3qqEwCIf5x5znH_GzkIxzLtIY_Er7QxNgJCYRRUBdshqq_rwhsGC_eazoboWkfibb_fYqpV3HKszDR6XmOxkRP3Jxgly_MLdoqmSA0zJjrkJYRc717b-e83g=s0",
-        category: "04 • Traditional",
-        title: "Ethnic Editorial"
-      },
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNfKWM3zFfBB45w62UUbnFPsbOQemXC2upg0Gw9MaNo7Ih38YDVhR8sxWuMp-4-s6LySlbLLZ0E7NZsEVKzRthn6m0uUCtShkH1MAnCxtF_8GlF2seLq-yvK49ydkgKP326_Y5gDo8zwPaHwjFG-tDxSfi4m0-vGKXsv5v01OcLCr3pTNmxCfaZvSy8gQcR_RGGRgPeAyxPS51YLkf-lNrl2-BHJzf7zcB2YFgSMfMvtdTIiA0rbknqPRyoXlM_KB_Hh-jQ3Nwf4aKqJcAg6suDhAB4U0XHZW6E=s0",
-        category: "05 • Traditional",
-        title: "Festive Panjabi"
-      },
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNePVxcwuEs_qbUwEO42infnyyxSjH-q2iEXfklBGCHPchBZlyYSxPIenk3_4bxI4QvqQS4C7m44iNL6-Y1ZuJ9yUmuFpI-qy9S-XjjF2e11RMSyufc8CgOUNe8vA3mFaFgvRpgEvCHFOIIPY_U6kkOD2Q_a0tT8oP7rheqT4Jw-VtsTAueN8NnL8w51uoIov7nWbGEnpLpUPpuWbyPuqjCV12UrFW8hbeuJ6x9LjkQd6ozTdsz-m7LVdvk1OByPYU7bGxFrkSM1G7kpRuOmFMT6JJDqmzyPDDM=s0",
-        category: "06 • Editorial & Outdoor",
-        title: "Coastal Polo"
-      },
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNczpa2V4r394Aw8eHb8cnEYrUD-ktv7X-mDFLdMY_H9Q_1KLd4rf2vLn4WLwwp0BpAJZzYinPNEzGpLqX--3_iz8_TAlrLvuvk5AnwICfAmoVCTsnh1LDVJn4u0fxEZvPFPrX0a44zQctADLtTsdPXpE_WWYeXyn2rnXck199b3O6Bm-RxbmSwcz2kdxRyDcQdw7ZauZYjwe3N3_vwcDngNrSlVtQ4mrbnlKdTG-AZnP2x857CYIznxgdn-dD6yIAFgRCfkWbVLsDN8yab-zcwFMZHd--7mUeo=s0",
-        category: "07 • Streetwear & Casual",
-        title: "Urban Graphic"
-      },
-      {
-        src: "https://lh3.googleusercontent.com/gg/AJWXcNdEkCyRL_lODqMy0dHMuAaSXwV9eoxpyBoh8L1j-4-fJUby_ZFfZ7mwIGw_lVIAScZx2uH6dmdtWfdD4nQD7lWXACRcdei12UTxDFrAr3GG5_ecvEJ9FRuBCR1G8T5Ru2eMjy_Shgmh9waZ8jUj7hBId0YABptv4G-qX-_1szrvr20Ys9Am0NU0VmKDFc-iTZo07uhzPzGsWfTYqb1yqpH3qRKD1-X0_W0kdE1eLvOKmIuUrOqfsteIryDmYJPh0y7B7UY84sB8Q3tB1TD-sJEJBEk3xQWBwZE=s0",
-        category: "08 • Editorial & Outdoor",
-        title: "Full-Frame Horizon"
-      }
-    ];
-
-    let currentLightboxIndex = 0;
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-      });
-    }
-
-    // Category Filtering Logic
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const galleryCards = document.querySelectorAll('#gallery-grid article');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const selected = btn.getAttribute('data-filter');
-
-        // Update button styles
-        filterButtons.forEach(b => {
-          b.classList.remove('bg-gold', 'text-obsidian', 'font-semibold');
-          b.classList.add('bg-white/5', 'text-zinc-300', 'border', 'border-white/10');
-        });
-        btn.classList.remove('bg-white/5', 'text-zinc-300', 'border', 'border-white/10');
-        btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
-
-        // Show/Hide cards smoothly
-        galleryCards.forEach(card => {
-          const cat = card.getAttribute('data-category');
-          if (selected === 'all' || cat === selected) {
-            card.style.display = 'flex';
-            setTimeout(() => card.classList.add('visible'), 20);
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    // Lightbox Functions
-    const lightboxModal = document.getElementById('lightbox-modal');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCounter = document.getElementById('lightbox-counter');
-    const lightboxCat = document.getElementById('lightbox-cat');
-    const lightboxTitle = document.getElementById('lightbox-title');
-
-    function openLightbox(index) {
-      currentLightboxIndex = index;
-      updateLightboxContent();
-      lightboxModal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      lightboxModal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function navigateLightbox(step) {
-      currentLightboxIndex = (currentLightboxIndex + step + portfolioPhotos.length) % portfolioPhotos.length;
-      updateLightboxContent();
-    }
-
-    function updateLightboxContent() {
-      const item = portfolioPhotos[currentLightboxIndex];
-      lightboxImg.src = item.src;
-      lightboxCounter.textContent = `${String(currentLightboxIndex + 1).padStart(2, '0')} / ${String(portfolioPhotos.length).padStart(2, '0')}`;
-      lightboxCat.textContent = item.category;
-      lightboxTitle.textContent = item.title;
-    }
-
-    // Keyboard & Touch Swipe Support for Lightbox
-    document.addEventListener('keydown', (e) => {
-      if (!lightboxModal.classList.contains('hidden')) {
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowRight') navigateLightbox(1);
-        if (e.key === 'ArrowLeft') navigateLightbox(-1);
-      }
-      const compModal = document.getElementById('comp-card-modal');
-      if (compModal && !compModal.classList.contains('hidden') && e.key === 'Escape') {
-        closeCompCard();
-      }
-    });
-
-    let touchStartX = 0;
-    lightboxModal.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    lightboxModal.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        navigateLightbox(diff < 0 ? 1 : -1);
-      }
-    }, { passive: true });
-
-    // Comp Card Modal Controls
-    function openCompCard() {
-      document.getElementById('comp-card-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCompCard() {
-      document.getElementById('comp-card-modal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    // Booking Form Submission (WhatsApp Redirect + Clipboard Fallback)
-    const bookingForm = document.getElementById('booking-form');
-    const feedbackBanner = document.getElementById('form-feedback');
-
-    function buildInquiryMessage() {
-      const name = document.getElementById('client-name').value.trim() || 'Client';
-      const type = document.getElementById('shoot-type').value;
-      const date = document.getElementById('shoot-date').value || 'Flexible';
-      const location = document.getElementById('shoot-location').value.trim() || 'Dhaka';
-      const notes = document.getElementById('shoot-notes').value.trim() || 'Looking forward to collaborating.';
-
-      return `Hello Said Al Siam,\n\nI would like to book you for a modeling project:\n• Client/Brand: ${name}\n• Project Type: ${type}\n• Date: ${date}\n• Location: ${location}\n• Notes: ${notes}`;
-    }
-
-    function showFeedback(msg) {
-      feedbackBanner.textContent = msg;
-      feedbackBanner.classList.remove('hidden');
-      setTimeout(() => feedbackBanner.classList.add('hidden'), 5000);
-    }
-
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = encodeURIComponent(buildInquiryMessage());
-      const waUrl = `https://wa.me/8801746912048?text=${text}`;
-      showFeedback('Opening WhatsApp with your booking inquiry...');
-      window.open(waUrl, '_blank', 'noopener');
-    });
-
-    function copyBookingDetails() {
-      const text = buildInquiryMessage();
-      const tempArea = document.createElement('textarea');
-      tempArea.value = text;
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand('copy');
-        showFeedback('Booking inquiry copied to clipboard! You can paste it anywhere.');
-      } catch (err) {
-        showFeedback('Unable to copy automatically. Please use the WhatsApp button.');
-      }
-      document.body.removeChild(tempArea);
-    }
-
-    // Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
 </body>
 </html>
